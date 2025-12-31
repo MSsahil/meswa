@@ -1,0 +1,2624 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LoadingScreen from '../components/LoadingScreen.astro';
+---
+
+<Layout title="MESWA Educational Foundation - Premium Islamic & Modern Education">
+    <!-- Loading Screen -->
+    <LoadingScreen client:load />
+    
+    <Header />
+    
+    <main>
+        <!-- Hero Section -->
+     <section class="hero">
+    <div class="hero-carousel">
+        <!-- Carousel Images -->
+        <div class="carousel-images">
+            <!-- Slide 1: Academic Excellence -->
+            <div class="carousel-slide active">
+                <img
+                    src="/image/girl-img7.jpeg"
+                    alt="Students studying together"
+                    class="zoom-image"
+                />
+                <div class="slide-overlay"></div>
+                
+                <!-- Slide 1 Overlay Content -->
+                <div class="hero-overlay-content active">
+                    <div class="container">
+                        <div class="hero-badge animate-pop">
+                            <i class="fas fa-award"></i>
+                            <span>Academic Excellence</span>
+                        </div>
+                        
+                        <div class="hero-main-content">
+                            <h1 class="hero-title">
+                                <span class="title-line">Rigorous Academic</span>
+                                <span class="title-line highlight-text">Curriculum</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                Nurturing intellectual curiosity through innovative teaching methods and comprehensive curriculum that prepares students for higher education and future careers.
+                            </p>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="#academics" class="btn btn-primary">
+                                <i class="fas fa-book-open"></i>
+                                <span>View Curriculum</span>
+                            </a>
+                            <a href="#admissions" class="btn btn-outline">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Schedule Visit</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Islamic Education -->
+            <div class="carousel-slide">
+                <img src="/image/girl-img2.jpeg" alt="Islamic studies class" class="zoom-image" />
+                <div class="slide-overlay"></div>
+                
+                <!-- Slide 2 Overlay Content -->
+                <div class="hero-overlay-content">
+                    <div class="container">
+                        <div class="hero-badge animate-pop">
+                            <i class="fas fa-mosque"></i>
+                            <span>Rooted in Faith</span>
+                        </div>
+                        
+                        <div class="hero-main-content">
+                            <h1 class="hero-title">
+                                <span class="title-line">Islamic Values &</span>
+                                <span class="title-line highlight-text">Moral Development</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                Integrating Quranic teachings with character development to cultivate strong Islamic identity and ethical foundation in every student.
+                            </p>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="#islamic-studies" class="btn btn-primary">
+                                <i class="fas fa-quran"></i>
+                                <span>Islamic Programs</span>
+                            </a>
+                            <a href="#admissions" class="btn btn-outline">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Schedule Visit</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Modern Facilities -->
+            <div class="carousel-slide">
+                <img src="/image/girl4.jpeg" alt="Modern classroom" class="zoom-image" />
+                <div class="slide-overlay"></div>
+                
+                <!-- Slide 3 Overlay Content -->
+                <div class="hero-overlay-content">
+                    <div class="container">
+                        <div class="hero-badge animate-pop">
+                            <i class="fas fa-laptop-code"></i>
+                            <span>21st Century Learning</span>
+                        </div>
+                        
+                        <div class="hero-main-content">
+                            <h1 class="hero-title">
+                                <span class="title-line">Modern Facilities &</span>
+                                <span class="title-line highlight-text">Technology</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                State-of-the-art facilities and technology-enhanced classrooms that foster creativity, collaboration, and critical thinking skills for the digital age.
+                            </p>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="#facilities" class="btn btn-primary">
+                                <i class="fas fa-building"></i>
+                                <span>Our Campus</span>
+                            </a>
+                            <a href="#admissions" class="btn btn-outline">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Virtual Tour</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Community Development -->
+            <div class="carousel-slide">
+                <img src="/image/hero4.png" alt="School activities" class="zoom-image" />
+                <div class="slide-overlay"></div>
+                
+                <!-- Slide 4 Overlay Content -->
+                <div class="hero-overlay-content">
+                    <div class="container">
+                        <div class="hero-badge animate-pop">
+                            <i class="fas fa-globe-americas"></i>
+                            <span>Global Citizenship</span>
+                        </div>
+                        
+                        <div class="hero-main-content">
+                            <h1 class="hero-title">
+                                <span class="title-line">Ethical Leaders &</span>
+                                <span class="title-line highlight-text">Global Citizens</span>
+                            </h1>
+                            <p class="hero-subtitle">
+                                Developing compassionate leaders who contribute positively to their communities while embracing cultural diversity and global perspectives.
+                            </p>
+                        </div>
+
+                        <div class="hero-actions">
+                            <a href="#community" class="btn btn-primary">
+                                <i class="fas fa-hands-helping"></i>
+                                <span>Community Programs</span>
+                            </a>
+                            <a href="#admissions" class="btn btn-outline">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Schedule Visit</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <button class="carousel-btn prev" aria-label="Previous slide">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-btn next" aria-label="Next slide">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+            <button class="indicator active" data-slide="0" aria-label="Go to slide 1"></button>
+            <button class="indicator" data-slide="1" aria-label="Go to slide 2"></button>
+            <button class="indicator" data-slide="2" aria-label="Go to slide 3"></button>
+            <button class="indicator" data-slide="3" aria-label="Go to slide 4"></button>
+        </div>
+    </div>
+    
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+        <i class="fas fa-chevron-down"></i>
+    </a>
+</section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="container">
+                <div class="about-container">
+                    <!-- LEFT IMAGE AREA -->
+                    <div class="about-left">
+                        <div class="vertical-tag">
+                            <i class="fas fa-handshake"></i>
+                            <span>where deen and dunya go hand in hand</span>
+                        </div>
+
+                        <div class="image-stack">
+                            <div class="image-main">
+                                <img src="image/girl-img6.jpeg" alt="MESWA Education" />
+                                <button class="play-btn" id="videoPlayBtn" aria-label="Play video">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <!-- Video Modal -->
+                                <div class="video-modal" id="videoModal">
+                                    <div class="modal-content">
+                                        <button class="close-modal" aria-label="Close video">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                        <video controls id="promoVideo">
+                                            <source src="image/about.mp4" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="image-small top">
+                                <img src="/index-about.png" alt="MESWA Student" />
+                            </div>
+
+                            <div class="image-small bottom">
+                                <img src="/about1.png" alt="MESWA Group" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT CONTENT -->
+                    <div class="about-right">
+                        <div class="section-badge">
+                            <i class="fas fa-info-circle"></i>
+                            <span>About Us</span>
+                        </div>
+                        <h2>MESWA Educational Foundation</h2>
+                        <p class="about-text">
+                            Established in 2010, MESWA Educational Foundation is dedicated to providing comprehensive education that integrates Islamic values with modern academic excellence. We nurture responsible citizens with strong moral foundations, kindness, and adaptability.
+                        </p>
+
+                        <div class="mission-vision">
+                            <div class="mv-card">
+                                <div class="icon">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <div>
+                                    <h4>Our Mission</h4>
+                                    <p>To establish Makatib of purely Ahle Hadis Thought of School and provide holistic education</p>
+                                </div>
+                            </div>
+
+                            <div class="mv-card">
+                                <div class="icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div>
+                                    <h4>Our Vision</h4>
+                                    <p>To provide means of education, social and economical upliftment for all sections of society</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ul class="about-points">
+                            <li><i class="fas fa-hospital"></i> Establish orphanage, health camps and hospitals for the needy</li>
+                            <li><i class="fas fa-graduation-cap"></i> Provide education comparable to National Education System (NES)</li>
+                            <li><i class="fas fa-hands-helping"></i> Benefits for the poor and needy irrespective of caste, creed</li>
+                        </ul>
+
+                        <div class="about-actions">
+                            <a href="/about" class="btn-primary">
+                                <i class="fas fa-book-open"></i>
+                                <span>Learn More</span>
+                            </a>
+                            <div class="phone">
+                                <i class="fas fa-phone"></i>
+                                <span>+91 80181 77500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Why Choose MESWA</span>
+                    </div>
+                    <h2 class="section-title">Excellence in Education</h2>
+                    <p class="section-subtitle">Comprehensive development through our unique educational approach</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3>Islamic Foundation</h3>
+                        <p>Strong Islamic values integrated with modern curriculum for spiritual and moral development</p>
+                        <div class="feature-tags">
+                            <span class="tag">Quran Studies</span>
+                            <span class="tag">Moral Values</span>
+                            <span class="tag">Daily Prayers</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3>Modern Curriculum</h3>
+                        <p>CBSE guidelines with focus on Science, Mathematics, Languages and Computer Education</p>
+                        <div class="feature-tags">
+                            <span class="tag">Smart Classes</span>
+                            <span class="tag">Science Labs</span>
+                            <span class="tag">Technology</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Inclusive Education</h3>
+                        <p>25% free education for disadvantaged groups under RTE Act, ensuring equal opportunities</p>
+                        <div class="feature-tags">
+                            <span class="tag">Scholarships</span>
+                            <span class="tag">Fee Support</span>
+                            <span class="tag">Equal Access</span>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Expert Faculty</h3>
+                        <p>Well-trained teachers with continuous professional development in modern methodologies</p>
+                        <div class="feature-tags">
+                            <span class="tag">Qualified Staff</span>
+                            <span class="tag">Regular Training</span>
+                            <span class="tag">Expert Guidance</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Programs Section -->
+        <section class="programs-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Our Programs</span>
+                    </div>
+                    <h2 class="section-title">Comprehensive Educational Programs</h2>
+                    <p class="section-subtitle">Holistic development through diverse academic and extracurricular activities</p>
+                </div>
+
+                <div class="programs-grid">
+                    <div class="program-card">
+                        <div class="program-header">
+                            <div class="program-icon">
+                                <i class="fas fa-quran"></i>
+                            </div>
+                            <h3>Islamic Studies</h3>
+                        </div>
+                        <p>Comprehensive Quranic studies, Hadith, Islamic history, and moral education</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Quran Memorization</li>
+                            <li><i class="fas fa-check"></i> Islamic Ethics</li>
+                            <li><i class="fas fa-check"></i> Daily Prayers</li>
+                            <li><i class="fas fa-check"></i> Islamic History</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-header">
+                            <div class="program-icon">
+                                <i class="fas fa-science"></i>
+                            </div>
+                            <h3>Science & Technology</h3>
+                        </div>
+                        <p>Modern labs and computer education with focus on innovation and scientific thinking</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Science Labs</li>
+                            <li><i class="fas fa-check"></i> Computer Education</li>
+                            <li><i class="fas fa-check"></i> Mathematics</li>
+                            <li><i class="fas fa-check"></i> Environmental Science</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-header">
+                            <div class="program-icon">
+                                <i class="fas fa-running"></i>
+                            </div>
+                            <h3>Sports & Physical</h3>
+                        </div>
+                        <p>Athletic training, team sports, yoga and fitness programs for physical development</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Athletic Training</li>
+                            <li><i class="fas fa-check"></i> Team Sports</li>
+                            <li><i class="fas fa-check"></i> Yoga & Fitness</li>
+                            <li><i class="fas fa-check"></i> Annual Sports Day</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="program-card">
+                        <div class="program-header">
+                            <div class="program-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h3>Creative Arts</h3>
+                        </div>
+                        <p>Art, music, dance, and drama programs to foster creativity and self-expression</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Fine Arts</li>
+                            <li><i class="fas fa-check"></i> Music & Dance</li>
+                            <li><i class="fas fa-check"></i> Cultural Events</li>
+                            <li><i class="fas fa-check"></i> Drama & Theater</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="stats-showcase section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Our Impact</span>
+                    </div>
+                    <h2 class="section-title">Making a Difference</h2>
+                    <p class="section-subtitle">Numbers that reflect our commitment to education and community development</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-number" data-count="2500">0</div>
+                        <div class="stat-label">Students Educated</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-number" data-count="180">0</div>
+                        <div class="stat-label">Expert Faculty</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-number" data-count="65">0</div>
+                        <div class="stat-label">Awards Won</div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-number" data-count="120">0</div>
+                        <div class="stat-label">Community Projects</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">
+                        <i class="fas fa-comment-dots"></i>
+                        <span>Testimonials</span>
+                    </div>
+                    <h2 class="section-title">What Parents Say</h2>
+                    <p class="section-subtitle">Hear from our community about their experience with MESWA</p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"MESWA has provided the perfect balance of Islamic values and modern education. My children have grown into responsible and confident individuals."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Ahmed Raza</h4>
+                                <p>Parent of Grade 8 Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"The teachers are dedicated and the facilities are excellent. I'm impressed with how my child's character and academic skills have developed."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Fatima Khan</h4>
+                                <p>Parent of Grade 6 Student</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <i class="fas fa-quote-left quote-icon"></i>
+                            <p>"The inclusive environment and focus on moral values along with education make MESWA stand out. Truly a blessing for our community."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Mohammed Ali</h4>
+                                <p>Parent of Grade 10 Student</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <Footer />
+
+ 		<!-- WhatsApp Float Button with Options -->
+<div class="whatsapp-container">
+    <!-- Main Button -->
+    <button class="whatsapp-main-btn" id="whatsappMainBtn">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+    
+    <!-- Options Menu -->
+    <div class="whatsapp-options" id="whatsappOptions">
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20need%20admission%20information" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="Admission Inquiry">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Admissions</span>
+        </a>
+        
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20have%20a%20general%20query" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="General Query">
+            <i class="fas fa-info-circle"></i>
+            <span>General</span>
+        </a>
+        
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20want%20to%20schedule%20a%20campus%20visit" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="Campus Visit">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Visit</span>
+        </a>
+    </div>
+</div>
+</Layout>
+
+<style>
+/* CSS Variables for Color Scheme */
+:root {
+    --primary: #223030; /* Dark Green */
+    --primary-dark: #1a2525;
+    --primary-light: #2a3a3a;
+    --secondary: #FFD700; /* Yellow */
+    --secondary-dark: #e6c200;
+    --accent: #2e3192; /* Blue */
+    --accent-light: #3a3da8;
+    --text-white: #ffffff;
+    --text-light: rgba(255, 255, 255, 0.9);
+    --text-dark: #333333;
+    --text-gray: #666666;
+    --light-bg: #f8f9fa;
+    --gradient-primary: linear-gradient(135deg, #223030 0%, #2a3a3a 100%);
+    --gradient-accent: linear-gradient(135deg, #FFD700 0%, #ffed4e 100%);
+    --gradient-hero: linear-gradient(135deg, rgba(34, 48, 48, 0.85) 0%, rgba(42, 58, 58, 0.85) 100%);
+    --gradient-blue: linear-gradient(135deg, #2e3192 0%, #3a3da8 100%);
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    overflow-x: hidden;
+    background-color: #ffffff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.section-padding {
+    padding: 6rem 0;
+}
+
+/* Responsive Container Padding */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    .section-padding {
+        padding: 4rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .section-padding {
+        padding: 3rem 0;
+    }
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    max-height: 1000px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.hero-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-images {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.zoom-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: zoomIn 30s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes zoomIn {
+    0%, 100% { 
+        transform: scale(1.05);
+    }
+    50% { 
+        transform: scale(1.15);
+    }
+}
+
+/* Slide Content */
+.slide-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(34, 48, 48, 0.6);
+    z-index: 1;
+}
+
+.slide-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: var(--text-white);
+    z-index: 2;
+    width: 90%;
+    max-width: 900px;
+    padding: 0 1rem;
+}
+
+.slide-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.slide-title span {
+    display: block;
+}
+
+.slide-title .highlight {
+    color: var(--secondary);
+    margin-top: 0.5rem;
+}
+
+.slide-subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Carousel Controls */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    color: var(--text-white);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+    left: 2rem;
+}
+
+.carousel-btn.next {
+    right: 2rem;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.75rem;
+    z-index: 10;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.indicator::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--secondary);
+    transition: left 0.3s ease;
+}
+
+.indicator.active::after {
+    left: 0;
+}
+
+.indicator.active {
+    background: transparent;
+    transform: scale(1.2);
+}
+
+/* Hero Overlay Content */
+.hero-overlay-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 0;
+    background: linear-gradient(transparent, rgba(34, 48, 48, 0.95));
+    color: var(--text-white);
+    z-index: 5;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    color: var(--text-white);
+}
+
+.hero-main-content {
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-white);
+}
+
+.title-line {
+    display: block;
+}
+
+.highlight-text {
+    color: var(--secondary);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--text-light);
+    max-width: 700px;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-white);
+    font-size: 1.5rem;
+    animation: bounce 2s infinite;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* About Section */
+.about-section {
+    background: #ffffff;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* About Left - Image Stack */
+.about-left {
+    position: relative;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.vertical-tag {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    background: var(--gradient-blue);
+    color: var(--text-white);
+    padding: 1.5rem 1rem;
+    border-radius: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.image-stack {
+    position: relative;
+    flex: 1;
+}
+
+.image-main {
+    position: relative;
+}
+
+.image-main img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 24px;
+    box-shadow: var(--shadow-xl);
+}
+
+/* Video Modal */
+.video-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.video-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.close-modal:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+#promoVideo {
+    width: 100%;
+    height: auto;
+    max-height: 80vh;
+    display: block;
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    background: var(--gradient-accent);
+    color: var(--primary-dark);
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+    transition: all 0.3s ease;
+    z-index: 2;
+}
+
+.play-btn:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: var(--secondary-dark);
+}
+
+.image-small {
+    position: absolute;
+    width: 140px;
+    height: 170px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid white;
+}
+
+.image-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-small.top {
+    top: -40px;
+    left: -60px;
+}
+
+.image-small.bottom {
+    bottom: -50px;
+    right: -50px;
+}
+
+/* About Right Content */
+.about-right .section-badge {
+    margin-bottom: 1rem;
+}
+
+.about-right h2 {
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+.about-text {
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.mv-card {
+    display: flex;
+    gap: 1rem;
+    background: rgba(46, 49, 146, 0.05);
+    padding: 1.5rem;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--accent);
+}
+
+.mv-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.mv-card .icon {
+    font-size: 1.8rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.mv-card h4 {
+    margin: 0 0 0.5rem;
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+.mv-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-gray);
+    line-height: 1.5;
+}
+
+.about-points {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 2.5rem;
+}
+
+.about-points li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    font-size: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.about-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    background: var(--gradient-accent);
+    color: var(--primary-dark);
+    padding: 1rem 2.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+}
+
+.phone {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 1rem 1.5rem;
+    background: rgba(46, 49, 146, 0.05);
+    border-radius: 50px;
+}
+
+/* Section Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gradient-accent);
+    color: var(--primary-dark);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Features Section */
+.features-section {
+    background: var(--light-bg);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.feature-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(34, 48, 48, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--secondary);
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.feature-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.tag {
+    background: rgba(255, 215, 0, 0.1);
+    color: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Programs Section */
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.program-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(34, 48, 48, 0.1);
+    transition: all 0.3s ease;
+    border-top: 4px solid var(--secondary);
+}
+
+.program-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--secondary);
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.15);
+}
+
+.program-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.program-icon {
+    font-size: 2.5rem;
+}
+
+.program-card h3 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin: 0;
+}
+
+.program-card p {
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.program-features {
+    list-style: none;
+    padding: 0;
+}
+
+.program-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+/* Statistics Showcase */
+.stats-showcase {
+    background: var(--gradient-primary);
+    color: var(--text-white);
+}
+
+.stats-showcase .section-title {
+    color: var(--text-white);
+}
+
+.stats-showcase .section-subtitle {
+    color: var(--text-light);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--secondary);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat-item .stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-item .stat-label {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Testimonials Section */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(46, 49, 146, 0.1);
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 50px rgba(46, 49, 146, 0.1);
+}
+
+.testimonial-content {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.quote-icon {
+    font-size: 2rem;
+    opacity: 0.2;
+    margin-bottom: 1rem;
+}
+
+.testimonial-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-gray);
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(46, 49, 146, 0.1);
+}
+
+.author-info h4 {
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+}
+
+.author-info p {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+/* Call to Action Section */
+.cta-section {
+    background: linear-gradient(135deg, #2e3192 0%, #1a1d66 100%);
+    color: var(--text-white);
+}
+
+.cta-section .section-title {
+    color: var(--text-white);
+}
+
+.cta-section .section-subtitle {
+    color: var(--text-light);
+}
+
+.cta-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.cta-features {
+    margin: 2rem 0;
+}
+
+.cta-features .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: var(--text-white);
+    font-weight: 500;
+}
+
+.cta-features .feature i {
+    color: var(--secondary);
+}
+
+.cta-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--gradient-accent);
+    color: var(--primary-dark);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-white);
+    border-color: var(--secondary);
+}
+
+.btn-outline:hover {
+    background: var(--secondary);
+    color: var(--primary-dark);
+}
+
+.btn-lg {
+    padding: 1.25rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+.cta-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+}
+
+.cta-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* WhatsApp Styles */
+.whatsapp-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* Main Button */
+.whatsapp-main-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.whatsapp-main-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-main-btn.active {
+    background-color: #075E54;
+    transform: rotate(45deg);
+}
+/* Options Menu */
+.whatsapp-options {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-options.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.whatsapp-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(10px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-options.active .whatsapp-option {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.whatsapp-option:nth-child(1) { transition-delay: 0.1s; }
+.whatsapp-option:nth-child(2) { transition-delay: 0.2s; }
+.whatsapp-option:nth-child(3) { transition-delay: 0.3s; }
+
+.whatsapp-option:hover {
+    background: #f0f0f0;
+    transform: translateX(-5px);
+}
+
+.whatsapp-option i {
+    font-size: 18px;
+    color: #25D366;
+}
+
+.whatsapp-option span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+}
+
+.whatsapp-option::before {
+    content: attr(title);
+    position: absolute;
+    right: 100%;
+    margin-right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-option:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* WhatsApp Pulse Animation */
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+.whatsapp-main-btn {
+    animation: whatsappPulse 2s infinite;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .whatsapp-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-main-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+    }
+    
+    .whatsapp-options {
+        bottom: 65px;
+    }
+    
+    .whatsapp-option {
+        padding: 10px 16px;
+    }
+    
+    .whatsapp-option span {
+        font-size: 13px;
+    }
+}
+
+/* Close button for options */
+.close-options {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 25px;
+    height: 25px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* All icons in Features Section use same color */
+.features-section .fas {
+    color: var(--secondary) !important;
+}
+
+/* All icons in Programs Section use same color */
+.programs-section .fas {
+    color: var(--secondary) !important;
+}
+
+/* All icons in Stats Section use same color */
+.stats-showcase .fas {
+    color: var(--secondary) !important;
+}
+
+/* All icons in Testimonials Section use same color */
+.testimonials-section .fas {
+    color: var(--secondary) !important;
+}
+
+/* All icons in CTA Section use same color */
+.cta-section .fas {
+    color: var(--secondary) !important;
+}
+
+/* Yellow icons for specific elements */
+.hero .fas,
+.hero-overlay-content .fas,
+.carousel-btn .fas,
+.scroll-indicator .fas,
+.section-badge .fas,
+.btn-primary .fas {
+    color: var(--secondary) !important;
+}
+
+/* Blue icons for specific elements */
+.about-right .fas,
+.mv-card .icon .fas,
+.phone .fas {
+    color: var(--accent) !important;
+}
+
+/* Animations */
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop {
+    animation: pop 0.6s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .about-container {
+        gap: 3rem;
+    }
+    
+    .cta-content {
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .about-left {
+        justify-content: center;
+    }
+    
+    .vertical-tag {
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 1rem 2rem;
+        text-align: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    
+    .mission-vision {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid,
+    .programs-grid,
+    .stats-grid,
+    .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cta-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .cta-image {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .carousel-btn {
+        width: 48px;
+        height: 48px;
+        font-size: 1rem;
+    }
+    
+    .carousel-btn.prev {
+        left: 15px;
+    }
+    
+    .carousel-btn.next {
+        right: 15px;
+    }
+    
+    .carousel-indicators {
+        bottom: 6rem;
+    }
+    
+    .hero-overlay-content {
+        padding: 2rem 0;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .image-main img {
+        height: 400px;
+    }
+    
+    .image-small {
+        width: 120px;
+        height: 150px;
+    }
+    
+    .image-small.top {
+        top: -30px;
+        left: -30px;
+    }
+    
+    .image-small.bottom {
+        bottom: -30px;
+        right: -30px;
+    }
+    
+    .play-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.2rem;
+    }
+    
+    .about-right h2 {
+        font-size: 2rem;
+    }
+    
+    .features-grid,
+    .programs-grid,
+    .stats-grid,
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .whatsapp-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-main-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+    }
+    
+    .whatsapp-options {
+        bottom: 65px;
+    }
+    
+    .whatsapp-option {
+        padding: 10px 16px;
+    }
+    
+    .whatsapp-option span {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero {
+        min-height: 600px;
+    }
+    
+    .hero-title {
+        font-size: 1.75rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .slide-title {
+        font-size: 1.75rem;
+    }
+    
+    .slide-subtitle {
+        font-size: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+    
+    .image-main img {
+        height: 350px;
+    }
+    
+    .image-small {
+        width: 100px;
+        height: 120px;
+    }
+    
+    .about-right h2 {
+        font-size: 1.75rem;
+    }
+    
+    .mv-card {
+        padding: 1.25rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .about-actions {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .phone {
+        justify-content: center;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .feature-card,
+    .program-card,
+    .testimonial-card {
+        padding: 2rem;
+    }
+    
+    .cta-actions {
+        flex-direction: column;
+    }
+    
+    .cta-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .cta-image img {
+        height: 300px;
+    }
+    
+    .modal-content {
+        width: 95%;
+    }
+    
+    .close-modal {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-small {
+        display: none;
+    }
+    
+    .play-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+    }
+    
+    .vertical-tag {
+        font-size: 0.8rem;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    .btn-primary {
+        padding: 0.875rem 1.75rem;
+        font-size: 0.95rem;
+    }
+    
+    .scroll-indicator {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    
+    .slide-overlay {
+        background: rgba(34, 48, 48, 0.6);
+    }
+}
+
+/* Mobile-specific adjustments for better readability */
+@media (max-width: 768px) and (orientation: portrait) {
+    .hero {
+        height: 85vh;
+        min-height: 500px;
+    }
+    
+    .slide-content {
+        width: 95%;
+        padding: 0 1rem;
+    }
+    
+    .slide-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: 1rem;
+    }
+    
+    .slide-subtitle {
+        font-size: clamp(0.9rem, 2vw, 1.1rem);
+    }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+    .hero {
+        height: 120vh;
+        min-height: 500px;
+    }
+    
+    .hero-overlay-content {
+        padding: 1.5rem 0;
+    }
+    
+    .hero-title {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .slide-title {
+        font-size: 1.5rem;
+    }
+    
+    .slide-subtitle {
+        font-size: 0.9rem;
+    }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .about-container {
+        gap: 2rem;
+    }
+    
+    .image-main img {
+        height: 450px;
+    }
+    
+    .image-small {
+        width: 120px;
+        height: 140px;
+    }
+    
+    .image-small.top {
+        top: -30px;
+        left: -40px;
+    }
+    
+    .image-small.bottom {
+        bottom: -40px;
+        right: -40px;
+    }
+}
+
+/* High-resolution displays */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .hero-title {
+        font-size: 4rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .slide-title {
+        font-size: 4.5rem;
+    }
+    
+    .slide-subtitle {
+        font-size: 1.5rem;
+    }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .zoom-image,
+    .slide-content,
+    .carousel-slide,
+    .stat-card,
+    .feature-card,
+    .program-card,
+    .testimonial-card,
+    .btn,
+    .play-btn,
+    .indicator,
+    .carousel-btn {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .animate-pop {
+        animation: none !important;
+    }
+    
+    .whatsapp-main-btn {
+        animation: none !important;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Carousel Functionality
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.indicator');
+    const prevBtn = document.querySelector('.carousel-btn.prev');
+    const nextBtn = document.querySelector('.carousel-btn.next');
+    let currentSlide = 0;
+    let slideInterval;
+    let isAnimating = false;
+    
+    function initCarousel() {
+        updateCarousel();
+        startAutoSlide();
+        
+        prevBtn.addEventListener('click', () => {
+            if (!isAnimating) changeSlide(-1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            if (!isAnimating) changeSlide(1);
+        });
+        
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                if (!isAnimating && index !== currentSlide) goToSlide(index);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (!isAnimating) {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                else if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+        
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        const carouselContainer = document.querySelector('.hero-carousel');
+        
+        carouselContainer.addEventListener('touchstart', e => {
+            touchStartX = e.touches[0].clientX;
+            pauseAutoSlide();
+        });
+        
+        carouselContainer.addEventListener('touchmove', e => {
+            e.preventDefault(); // Prevent scrolling while swiping
+        });
+        
+        carouselContainer.addEventListener('touchend', e => {
+            if (!isAnimating) {
+                touchEndX = e.changedTouches[0].clientX;
+                handleSwipe();
+            }
+            startAutoSlide();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            const difference = touchStartX - touchEndX;
+            
+            if (Math.abs(difference) > swipeThreshold) {
+                if (difference > 0) {
+                    changeSlide(1); // Swipe left
+                } else {
+                    changeSlide(-1); // Swipe right
+                }
+            }
+        }
+        
+        // Pause on hover
+        carouselContainer.addEventListener('mouseenter', pauseAutoSlide);
+        carouselContainer.addEventListener('mouseleave', startAutoSlide);
+        
+        // Pause on focus
+        carouselContainer.addEventListener('focusin', pauseAutoSlide);
+        carouselContainer.addEventListener('focusout', startAutoSlide);
+    }
+    
+    function changeSlide(direction) {
+        if (isAnimating) return;
+        
+        isAnimating = true;
+        const nextSlide = (currentSlide + direction + slides.length) % slides.length;
+        
+        // Fade out current slide
+        slides[currentSlide].style.opacity = '0';
+        slides[currentSlide].style.transition = 'opacity 0.5s ease';
+        
+        setTimeout(() => {
+            currentSlide = nextSlide;
+            updateCarousel();
+            
+            // Reset animation flag
+            setTimeout(() => {
+                isAnimating = false;
+            }, 500);
+        }, 300);
+        
+        resetAutoSlide();
+    }
+    
+    function goToSlide(index) {
+        if (isAnimating || index === currentSlide) return;
+        
+        isAnimating = true;
+        
+        // Fade out current slide
+        slides[currentSlide].style.opacity = '0';
+        slides[currentSlide].style.transition = 'opacity 0.5s ease';
+        
+        setTimeout(() => {
+            currentSlide = index;
+            updateCarousel();
+            
+            // Reset animation flag
+            setTimeout(() => {
+                isAnimating = false;
+            }, 500);
+        }, 300);
+        
+        resetAutoSlide();
+    }
+    
+    function updateCarousel() {
+        // Reset all slides
+        slides.forEach((slide, index) => {
+            slide.classList.remove('active');
+            slide.style.opacity = '0';
+            slide.style.transition = 'opacity 0.5s ease 0.3s';
+        });
+        
+        // Activate current slide with delay for smooth transition
+        slides[currentSlide].classList.add('active');
+        setTimeout(() => {
+            slides[currentSlide].style.opacity = '1';
+        }, 50);
+        
+        // Update indicators
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === currentSlide);
+        });
+    }
+    
+    function startAutoSlide() {
+        clearInterval(slideInterval);
+        slideInterval = setInterval(() => {
+            if (!isAnimating) changeSlide(1);
+        }, 5000);
+    }
+    
+    function pauseAutoSlide() {
+        clearInterval(slideInterval);
+    }
+    
+    function resetAutoSlide() {
+        pauseAutoSlide();
+        startAutoSlide();
+    }
+    
+    // Video Modal Functionality
+    const videoPlayBtn = document.getElementById('videoPlayBtn');
+    const videoModal = document.getElementById('videoModal');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const promoVideo = document.getElementById('promoVideo');
+    
+    if (videoPlayBtn && videoModal) {
+        videoPlayBtn.addEventListener('click', function() {
+            videoModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            // Play video when modal opens
+            setTimeout(() => {
+                promoVideo.play().catch(e => {
+                    console.log('Video autoplay failed:', e);
+                });
+            }, 300);
+        });
+        
+        closeModalBtn.addEventListener('click', function() {
+            videoModal.classList.remove('active');
+            document.body.style.overflow = '';
+            promoVideo.pause();
+            promoVideo.currentTime = 0;
+        });
+        
+        // Close modal when clicking outside
+        videoModal.addEventListener('click', function(e) {
+            if (e.target === videoModal) {
+                videoModal.classList.remove('active');
+                document.body.style.overflow = '';
+                promoVideo.pause();
+                promoVideo.currentTime = 0;
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+                videoModal.classList.remove('active');
+                document.body.style.overflow = '';
+                promoVideo.pause();
+                promoVideo.currentTime = 0;
+            }
+        });
+    }
+    
+    // WhatsApp Functionality
+    const whatsappMainBtn = document.getElementById('whatsappMainBtn');
+    const whatsappOptions = document.getElementById('whatsappOptions');
+    
+    if (whatsappMainBtn) {
+        whatsappMainBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.classList.toggle('active');
+            whatsappOptions.classList.toggle('active');
+        });
+        
+        // Close when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.whatsapp-container')) {
+                whatsappMainBtn.classList.remove('active');
+                whatsappOptions.classList.remove('active');
+            }
+        });
+        
+        // Close after selection
+        whatsappOptions.addEventListener('click', function() {
+            whatsappMainBtn.classList.remove('active');
+            this.classList.remove('active');
+        });
+        
+        // Stop animation after first click
+        whatsappMainBtn.addEventListener('click', function() {
+            this.style.animation = 'none';
+        });
+    }
+    
+    // Counter Animation for Stats
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-number');
+        let hasAnimated = false;
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.count);
+                        const duration = 2000;
+                        const start = 0;
+                        const increment = target / (duration / 16);
+                        let current = start;
+                        
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            counter.textContent = Math.floor(current);
+                        }, 16);
+                    });
+                    
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        // Observe stats section
+        const statsSection = document.querySelector('.stats-showcase');
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+    }
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Update URL without scrolling
+                history.pushState(null, null, targetId);
+            }
+        });
+    });
+    
+    // Initialize everything
+    initCarousel();
+    animateCounters();
+    
+    // Card hover effects
+    document.querySelectorAll('.feature-card, .program-card, .testimonial-card, .stat-item, .mv-card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            if (window.innerWidth > 768) { // Only on desktop
+                if (this.classList.contains('stat-item') || this.classList.contains('mv-card')) {
+                    this.style.transform = 'translateY(-5px)';
+                } else {
+                    this.style.transform = 'translateY(-10px)';
+                }
+            }
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Handle window resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            updateCarousel();
+        }, 250);
+    });
+    
+    // Handle page visibility for auto-slide
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            pauseAutoSlide();
+        } else {
+            startAutoSlide();
+        }
+    });
+    
+    // Lazy load images
+    const lazyImages = document.querySelectorAll('img[data-src]');
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+    }
+});
+</script>
+
+<!-- Custom Cursor -->
+<div class="custom-cursor"></div>
+
+<style>
+.custom-cursor {
+	position: fixed;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #FFD700;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 9999;
+	transform: translate(-50%, -50%);
+	transition: width 0.2s, height 0.2s, border-color 0.2s;
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.custom-cursor {
+		display: block;
+	}
+}
+
+.custom-cursor.hover {
+	width: 40px;
+	height: 40px;
+	border-color: #2e3192;
+	background: rgba(255, 215, 0, 0.1);
+}
+
+.custom-cursor.click {
+	width: 25px;
+	height: 25px;
+	background-color: rgba(255, 215, 0, 0.3);
+}
+</style>
+
+<script>
+// Custom cursor for desktop
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+	const cursor = document.querySelector('.custom-cursor');
+	
+	document.addEventListener('mousemove', (e) => {
+		cursor.style.left = e.clientX + 'px';
+		cursor.style.top = e.clientY + 'px';
+	});
+	
+	// Hover effects
+	document.querySelectorAll('a, button, .gallery-card, .filter-btn, .rotation-btn, .nav-btn, .expand-btn').forEach(el => {
+		el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+		el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+	});
+	
+	// Click effect
+	document.addEventListener('mousedown', () => cursor.classList.add('click'));
+	document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+	
+	// Hide when leaving window
+	document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+	document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+}
+</script>

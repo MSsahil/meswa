@@ -1,0 +1,1198 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import LoadingScreen from '../components/LoadingScreen.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Photo Gallery - MESWA Educational Foundation">
+	<LoadingScreen client:load />
+	<Header />
+	
+	<main>
+		<!-- Simple Hero Section -->
+		<section class="page-hero">
+			<div class="hero-background">
+				<div class="hero-image-container">
+					<img 
+						src="/contact.png" 
+						alt="MESWA Photo Gallery" 
+						loading="eager"
+						class="hero-image"
+					/>
+				</div>
+				<div class="hero-overlay"></div>
+			</div>
+			<div class="container">
+				<div class="hero-content">
+					<h1 class="hero-title">MESWA Photo Gallery</h1>
+					<p class="hero-subtitle">
+						Our gallery automatically displays 12 photos. Click any photo to view it larger.
+					</p>
+					<div class="gallery-info">
+						<div class="info-item">
+							<i class="fas fa-images"></i>
+							<span>12 Photos</span>
+						</div>
+						<div class="info-item">
+							<i class="fas fa-sync-alt"></i>
+							<span>Auto Slideshow</span>
+						</div>
+						<div class="info-item">
+							<i class="fas fa-expand-alt"></i>
+							<span>Click to Enlarge</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Auto-Sliding Gallery -->
+		<section class="gallery-section">
+			<div class="container">
+				<div class="gallery-controls">
+					<div class="control-left">
+						<h2>Our Gallery</h2>
+						<p>Photos change automatically every 5 seconds</p>
+					</div>
+					<div class="control-right">
+						<div class="slide-counter">
+							<span id="currentSlide">1</span> / <span>12</span>
+						</div>
+						<button class="control-btn" id="pauseBtn">
+							<i class="fas fa-pause"></i>
+							Pause
+						</button>
+					</div>
+				</div>
+
+				<!-- Gallery Container -->
+				<div class="gallery-container">
+					<div class="gallery-slider" id="gallerySlider">
+						<!-- Slides will be added by JavaScript -->
+					</div>
+					
+					<!-- Navigation Arrows -->
+					<button class="slide-nav prev" id="prevBtn">
+						<i class="fas fa-chevron-left"></i>
+					</button>
+					<button class="slide-nav next" id="nextBtn">
+						<i class="fas fa-chevron-right"></i>
+					</button>
+					
+					<!-- Progress Bar -->
+					<div class="slide-progress">
+						<div class="progress-bar" id="progressBar"></div>
+					</div>
+				</div>
+
+				<!-- Thumbnails -->
+				<div class="thumbnails" id="thumbnails">
+					<!-- Thumbnails will be added by JavaScript -->
+				</div>
+			</div>
+		</section>
+
+		<!-- Lightbox Modal -->
+		<div class="lightbox" id="lightbox">
+			<div class="lightbox-content">
+				<button class="lightbox-close" id="closeLightbox">
+					<i class="fas fa-times"></i>
+				</button>
+				<div class="lightbox-image-container">
+					<img src="" alt="" id="lightboxImage">
+				</div>
+				<div class="lightbox-info">
+					<h3 id="lightboxTitle"></h3>
+					<div class="lightbox-counter">
+						<span id="lightboxCurrent">1</span> / <span>12</span>
+					</div>
+				</div>
+				<button class="lightbox-nav prev" id="lightboxPrev">
+					<i class="fas fa-chevron-left"></i>
+				</button>
+				<button class="lightbox-nav next" id="lightboxNext">
+					<i class="fas fa-chevron-right"></i>
+				</button>
+			</div>
+		</div>
+
+		<!-- WhatsApp Float Button -->
+		<div class="whatsapp-float">
+			<a href="https://wa.me/918018177500" target="_blank" class="whatsapp-btn">
+				<i class="fab fa-whatsapp"></i>
+			</a>
+		</div>
+
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	/* CSS Variables - Updated Color Scheme */
+	:root {
+		--yellow: #FFD700;
+		--yellow-dark: #FFC107;
+		--green: #10B981;
+		--green-dark: #059669;
+		--blue: #3B82F6;
+		--blue-dark: #2563EB;
+		--black: #111827;
+		--black-light: #1F2937;
+		--white: #FFFFFF;
+		--text-white: #FFFFFF;
+		--text-light: #F3F4F6;
+		--shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+		--transition: all 0.3s ease;
+	}
+
+	/* Base Styles */
+	* {
+		margin: 0;
+		padding: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+		line-height: 1.6;
+		color: var(--text-white);
+		background: var(--black);
+	}
+
+	.container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 0 20px;
+	}
+
+	/* Hero Section */
+	.page-hero {
+		position: relative;
+		height: 60vh;
+		min-height: 400px;
+		display: flex;
+		align-items: center;
+		overflow: hidden;
+		background: linear-gradient(135deg, var(--blue-dark) 0%, var(--green-dark) 100%);
+	}
+
+	.hero-background {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: -2;
+	}
+
+	.hero-image-container {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		overflow: hidden;
+	}
+
+	.hero-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		filter: brightness(0.4) sepia(1) hue-rotate(90deg) saturate(2);
+		animation: zoomIn 30s ease-in-out infinite alternate;
+	}
+
+	@keyframes zoomIn {
+		0% { transform: scale(1); }
+		100% { transform: scale(1.1); }
+	}
+
+	.hero-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(37, 99, 235, 0.7) 100%);
+		z-index: -1;
+	}
+
+	.hero-content {
+		text-align: center;
+		color: var(--text-white);
+		max-width: 800px;
+		margin: 0 auto;
+		padding: 40px 20px;
+	}
+
+	.hero-title {
+		font-size: 3.5rem;
+		font-weight: 800;
+		margin-bottom: 1rem;
+		line-height: 1.2;
+		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+		background: linear-gradient(to right, var(--yellow), var(--green), var(--blue));
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.hero-subtitle {
+		font-size: 1.2rem;
+		color: var(--text-light);
+		margin-bottom: 2rem;
+		max-width: 600px;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.gallery-info {
+		display: flex;
+		justify-content: center;
+		gap: 2rem;
+		margin-top: 2rem;
+		flex-wrap: wrap;
+	}
+
+	.info-item {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: rgba(255, 255, 255, 0.15);
+		padding: 0.75rem 1.5rem;
+		border-radius: 50px;
+		backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		transition: var(--transition);
+	}
+
+	.info-item:hover {
+		background: rgba(255, 255, 255, 0.25);
+		transform: translateY(-2px);
+	}
+
+	.info-item i {
+		color: var(--yellow);
+		font-size: 1.1rem;
+	}
+
+	.info-item span {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--text-white);
+	}
+
+	/* Gallery Section */
+	.gallery-section {
+		padding: 4rem 0;
+		background: var(--black);
+	}
+
+	.gallery-controls {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 2rem;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.control-left h2 {
+		font-size: 2rem;
+		color: var(--yellow);
+		margin-bottom: 0.5rem;
+	}
+
+	.control-left p {
+		color: var(--text-light);
+		font-size: 1rem;
+	}
+
+	.control-right {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.slide-counter {
+		font-size: 1.2rem;
+		font-weight: 600;
+		color: var(--white);
+		background: linear-gradient(135deg, var(--blue), var(--green));
+		padding: 0.5rem 1rem;
+		border-radius: 8px;
+		box-shadow: var(--shadow);
+		min-width: 80px;
+		text-align: center;
+	}
+
+	.control-btn {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: linear-gradient(135deg, var(--yellow), var(--yellow-dark));
+		color: var(--black);
+		border: none;
+		padding: 0.75rem 1.5rem;
+		border-radius: 8px;
+		font-weight: 600;
+		cursor: pointer;
+		transition: var(--transition);
+		box-shadow: var(--shadow);
+	}
+
+	.control-btn:hover {
+		background: linear-gradient(135deg, var(--green), var(--green-dark));
+		color: var(--white);
+		transform: translateY(-2px);
+		box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+	}
+
+	.control-btn.paused {
+		background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+		color: var(--white);
+	}
+
+	/* Gallery Container */
+	.gallery-container {
+		position: relative;
+		background: var(--black-light);
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: var(--shadow);
+		margin-bottom: 2rem;
+		border: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.gallery-slider {
+		display: flex;
+		transition: transform 0.5s ease;
+		height: 500px;
+	}
+
+	.gallery-slide {
+		flex: 0 0 100%;
+		height: 100%;
+		position: relative;
+	}
+
+	.slide-image {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+		cursor: pointer;
+		transition: transform 0.3s ease;
+	}
+
+	.slide-image:hover {
+		transform: scale(1.02);
+	}
+
+	.slide-content {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+		color: var(--text-white);
+		padding: 2rem;
+	}
+
+	.slide-title {
+		font-size: 1.5rem;
+		margin-bottom: 0.5rem;
+		font-weight: 600;
+		color: var(--yellow);
+	}
+
+	.slide-desc {
+		font-size: 1rem;
+		color: var(--text-light);
+		opacity: 0.9;
+	}
+
+	/* Navigation Arrows */
+	.slide-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 50px;
+		height: 50px;
+		background: var(--black-light);
+		border: 2px solid var(--yellow);
+		border-radius: 50%;
+		color: var(--yellow);
+		font-size: 1.25rem;
+		cursor: pointer;
+		transition: var(--transition);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+		box-shadow: var(--shadow);
+	}
+
+	.slide-nav:hover {
+		background: var(--yellow);
+		color: var(--black);
+		transform: translateY(-50%) scale(1.1);
+		box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+	}
+
+	.slide-nav.prev {
+		left: 20px;
+	}
+
+	.slide-nav.next {
+		right: 20px;
+	}
+
+	/* Progress Bar */
+	.slide-progress {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		height: 5px;
+		background: rgba(255, 255, 255, 0.1);
+	}
+
+	.progress-bar {
+		height: 100%;
+		background: linear-gradient(90deg, var(--yellow), var(--green), var(--blue));
+		width: 0%;
+		transition: width 0.1s linear;
+		box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+	}
+
+	/* Thumbnails */
+	.thumbnails {
+		display: grid;
+		grid-template-columns: repeat(6, 1fr);
+		gap: 10px;
+	}
+
+	.thumbnail {
+		height: 100px;
+		border-radius: 8px;
+		overflow: hidden;
+		cursor: pointer;
+		opacity: 0.6;
+		transition: var(--transition);
+		border: 3px solid transparent;
+		position: relative;
+	}
+
+	.thumbnail:hover {
+		opacity: 0.8;
+		transform: translateY(-3px);
+		border-color: var(--blue);
+	}
+
+	.thumbnail.active {
+		opacity: 1;
+		border-color: var(--yellow);
+		box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+		transform: translateY(-5px);
+	}
+
+	.thumbnail img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
+	}
+
+	/* Lightbox */
+	.lightbox {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: rgba(0, 0, 0, 0.95);
+		backdrop-filter: blur(10px);
+		z-index: 1000;
+		display: none;
+		opacity: 0;
+		transition: opacity 0.3s ease;
+	}
+
+	.lightbox.active {
+		display: flex;
+		opacity: 1;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.lightbox-content {
+		position: relative;
+		max-width: 90%;
+		max-height: 90vh;
+		background: var(--black-light);
+		border-radius: 12px;
+		overflow: hidden;
+		animation: lightboxIn 0.3s ease;
+		border: 2px solid var(--yellow);
+		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+	}
+
+	@keyframes lightboxIn {
+		from {
+			opacity: 0;
+			transform: scale(0.9);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	.lightbox-close {
+		position: absolute;
+		top: 15px;
+		right: 15px;
+		width: 40px;
+		height: 40px;
+		background: var(--black-light);
+		border: 2px solid var(--yellow);
+		border-radius: 50%;
+		color: var(--yellow);
+		font-size: 1.25rem;
+		cursor: pointer;
+		transition: var(--transition);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+	}
+
+	.lightbox-close:hover {
+		background: var(--yellow);
+		color: var(--black);
+		transform: rotate(90deg);
+	}
+
+	.lightbox-image-container {
+		width: 800px;
+		height: 500px;
+		overflow: hidden;
+		background: var(--black);
+	}
+
+	.lightbox-image {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		background: var(--black);
+	}
+
+	.lightbox-info {
+		padding: 1.5rem;
+		background: var(--black-light);
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.lightbox-info h3 {
+		font-size: 1.5rem;
+		color: var(--yellow);
+		margin-bottom: 0.5rem;
+		text-align: center;
+	}
+
+	.lightbox-counter {
+		text-align: center;
+		color: var(--text-light);
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.lightbox-nav {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		width: 50px;
+		height: 50px;
+		background: var(--black-light);
+		border: 2px solid var(--yellow);
+		border-radius: 50%;
+		color: var(--yellow);
+		font-size: 1.25rem;
+		cursor: pointer;
+		transition: var(--transition);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 10;
+	}
+
+	.lightbox-nav:hover {
+		background: var(--yellow);
+		color: var(--black);
+		transform: translateY(-50%) scale(1.1);
+		box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+	}
+
+	.lightbox-nav.prev {
+		left: 20px;
+	}
+
+	.lightbox-nav.next {
+		right: 20px;
+	}
+
+	/* WhatsApp Button */
+	.whatsapp-float {
+		position: fixed;
+		bottom: 30px;
+		right: 30px;
+		z-index: 999;
+	}
+
+	.whatsapp-btn {
+		width: 60px;
+		height: 60px;
+		background: linear-gradient(135deg, var(--green), var(--green-dark));
+		border-radius: 50%;
+		color: var(--text-white);
+		font-size: 28px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		text-decoration: none;
+		box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+		transition: var(--transition);
+		animation: whatsappPulse 2s infinite;
+		border: 2px solid var(--white);
+	}
+
+	.whatsapp-btn:hover {
+		background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+		transform: scale(1.1);
+		box-shadow: 0 6px 25px rgba(59, 130, 246, 0.6);
+		animation: none;
+	}
+
+	@keyframes whatsappPulse {
+		0% {
+			box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+		}
+		70% {
+			box-shadow: 0 0 0 15px rgba(16, 185, 129, 0);
+		}
+		100% {
+			box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+		}
+	}
+
+	/* Responsive Design */
+	@media (max-width: 1024px) {
+		.hero-title {
+			font-size: 2.5rem;
+		}
+		
+		.gallery-slider {
+			height: 400px;
+		}
+		
+		.lightbox-image-container {
+			width: 700px;
+			height: 450px;
+		}
+		
+		.thumbnails {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.page-hero {
+			height: 50vh;
+			min-height: 300px;
+		}
+		
+		.hero-title {
+			font-size: 2rem;
+		}
+		
+		.hero-subtitle {
+			font-size: 1rem;
+		}
+		
+		.gallery-info {
+			gap: 1rem;
+		}
+		
+		.info-item {
+			padding: 0.5rem 1rem;
+			font-size: 0.85rem;
+		}
+		
+		.gallery-controls {
+			flex-direction: column;
+			text-align: center;
+			gap: 1.5rem;
+		}
+		
+		.gallery-slider {
+			height: 350px;
+		}
+		
+		.slide-content {
+			padding: 1.5rem;
+		}
+		
+		.slide-title {
+			font-size: 1.25rem;
+		}
+		
+		.slide-desc {
+			font-size: 0.9rem;
+		}
+		
+		.slide-nav {
+			width: 40px;
+			height: 40px;
+			font-size: 1rem;
+		}
+		
+		.lightbox-image-container {
+			width: 90vw;
+			height: 350px;
+		}
+		
+		.lightbox-info h3 {
+			font-size: 1.25rem;
+		}
+		
+		.thumbnails {
+			grid-template-columns: repeat(3, 1fr);
+		}
+		
+		.thumbnail {
+			height: 80px;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.hero-title {
+			font-size: 1.75rem;
+		}
+		
+		.gallery-slider {
+			height: 300px;
+		}
+		
+		.slide-content {
+			padding: 1rem;
+		}
+		
+		.slide-title {
+			font-size: 1.1rem;
+		}
+		
+		.slide-desc {
+			font-size: 0.85rem;
+		}
+		
+		.control-btn {
+			padding: 0.6rem 1.2rem;
+			font-size: 0.9rem;
+		}
+		
+		.slide-counter {
+			font-size: 1rem;
+			padding: 0.4rem 0.8rem;
+		}
+		
+		.lightbox-image-container {
+			height: 300px;
+		}
+		
+		.lightbox-info {
+			padding: 1rem;
+		}
+		
+		.lightbox-info h3 {
+			font-size: 1.1rem;
+		}
+		
+		.lightbox-nav {
+			width: 40px;
+			height: 40px;
+			font-size: 1rem;
+		}
+		
+		.thumbnails {
+			grid-template-columns: repeat(2, 1fr);
+		}
+		
+		.thumbnail {
+			height: 70px;
+		}
+		
+		.whatsapp-btn {
+			width: 50px;
+			height: 50px;
+			font-size: 24px;
+		}
+	}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+	// Gallery Data - 12 Photos with same size images
+	const galleryData = [
+		{
+			id: 1,
+			src: 'https://images.pexels.com/photos/8197557/pexels-photo-8197557.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Classroom Learning',
+			description: 'Students engaged in interactive classroom sessions'
+		},
+		{
+			id: 2,
+			src: 'https://images.pexels.com/photos/8197519/pexels-photo-8197519.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Quranic Studies',
+			description: 'Traditional Islamic education with modern methods'
+		},
+		{
+			id: 3,
+			src: 'https://images.pexels.com/photos/8197617/pexels-photo-8197617.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Student Presentations',
+			description: 'Students showcasing their research projects'
+		},
+		{
+			id: 4,
+			src: 'https://images.pexels.com/photos/8197513/pexels-photo-8197513.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Art & Craft',
+			description: 'Creative arts and crafts workshops'
+		},
+		{
+			id: 5,
+			src: 'https://images.pexels.com/photos/8197618/pexels-photo-8197618.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Sports Events',
+			description: 'Athletic competitions and sports activities'
+		},
+		{
+			id: 6,
+			src: 'https://images.pexels.com/photos/8197540/pexels-photo-8197540.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Award Ceremony',
+			description: 'Celebrating student achievements'
+		},
+		{
+			id: 7,
+			src: 'https://images.pexels.com/photos/8197538/pexels-photo-8197538.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Science Lab',
+			description: 'Modern laboratory for practical learning'
+		},
+		{
+			id: 8,
+			src: 'https://images.pexels.com/photos/8197611/pexels-photo-8197611.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Computer Lab',
+			description: 'Digital learning and programming'
+		},
+		{
+			id: 9,
+			src: 'https://images.pexels.com/photos/8197525/pexels-photo-8197525.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Independence Day',
+			description: 'National day celebrations'
+		},
+		{
+			id: 10,
+			src: 'https://images.pexels.com/photos/8197515/pexels-photo-8197515.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Eid Celebration',
+			description: 'Islamic festival celebrations'
+		},
+		{
+			id: 11,
+			src: 'https://images.pexels.com/photos/8197520/pexels-photo-8197520.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Library Session',
+			description: 'Reading and discussion sessions'
+		},
+		{
+			id: 12,
+			src: 'https://images.pexels.com/photos/8197508/pexels-photo-8197508.jpeg?auto=compress&cs=tinysrgb&w=800&h=500',
+			title: 'Science Exhibition',
+			description: 'Student project exhibitions'
+		}
+	];
+
+	// DOM Elements
+	const gallerySlider = document.getElementById('gallerySlider');
+	const thumbnails = document.getElementById('thumbnails');
+	const currentSlideSpan = document.getElementById('currentSlide');
+	const pauseBtn = document.getElementById('pauseBtn');
+	const prevBtn = document.getElementById('prevBtn');
+	const nextBtn = document.getElementById('nextBtn');
+	const progressBar = document.getElementById('progressBar');
+	
+	// Lightbox Elements
+	const lightbox = document.getElementById('lightbox');
+	const lightboxImage = document.getElementById('lightboxImage');
+	const lightboxTitle = document.getElementById('lightboxTitle');
+	const lightboxCurrent = document.getElementById('lightboxCurrent');
+	const closeLightbox = document.getElementById('closeLightbox');
+	const lightboxPrev = document.getElementById('lightboxPrev');
+	const lightboxNext = document.getElementById('lightboxNext');
+
+	// State Variables
+	let currentIndex = 0;
+	let isPlaying = true;
+	let slideInterval;
+	const totalSlides = galleryData.length;
+
+	// Initialize Gallery
+	function initGallery() {
+		// Create slides
+		galleryData.forEach((slide, index) => {
+			// Create main slide
+			const slideElement = document.createElement('div');
+			slideElement.className = 'gallery-slide';
+			slideElement.innerHTML = `
+				<img src="${slide.src}" alt="${slide.title}" class="slide-image" data-index="${index}">
+				<div class="slide-content">
+					<h3 class="slide-title">${slide.title}</h3>
+					<p class="slide-desc">${slide.description}</p>
+				</div>
+			`;
+			gallerySlider.appendChild(slideElement);
+			
+			// Create thumbnail
+			const thumbnail = document.createElement('div');
+			thumbnail.className = 'thumbnail';
+			thumbnail.dataset.index = index;
+			thumbnail.innerHTML = `<img src="${slide.src}" alt="${slide.title}">`;
+			thumbnails.appendChild(thumbnail);
+			
+			// Add click event to thumbnail
+			thumbnail.addEventListener('click', () => goToSlide(index));
+			
+			// Add click event to slide image
+			slideElement.querySelector('.slide-image').addEventListener('click', () => openLightbox(index));
+		});
+		
+		// Update counter
+		currentSlideSpan.textContent = currentIndex + 1;
+		
+		// Set first thumbnail as active
+		updateThumbnails();
+		
+		// Start autoplay
+		startSlideshow();
+	}
+
+	// Start slideshow
+	function startSlideshow() {
+		isPlaying = true;
+		pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+		pauseBtn.classList.remove('paused');
+		
+		clearInterval(slideInterval);
+		
+		slideInterval = setInterval(() => {
+			nextSlide();
+		}, 3000); // Change slide every 5 seconds
+		
+		// Start progress bar animation
+		animateProgressBar();
+	}
+
+	// Pause slideshow
+	function pauseSlideshow() {
+		isPlaying = false;
+		pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+		pauseBtn.classList.add('paused');
+		
+		clearInterval(slideInterval);
+		clearInterval(progressBar.animation);
+	}
+
+	// Animate progress bar
+	function animateProgressBar() {
+		clearInterval(progressBar.animation);
+		progressBar.style.width = '0%';
+		
+		let width = 0;
+		progressBar.animation = setInterval(() => {
+			if (width >= 100) {
+				clearInterval(progressBar.animation);
+			} else {
+				width += 0.5; // 5 seconds for 100% = 0.5% every 25ms
+				progressBar.style.width = width + '%';
+			}
+		}, 25);
+	}
+
+	// Go to specific slide
+	function goToSlide(index) {
+		currentIndex = index;
+		updateSlideshow();
+	}
+
+	// Next slide
+	function nextSlide() {
+		currentIndex = (currentIndex + 1) % totalSlides;
+		updateSlideshow();
+	}
+
+	// Previous slide
+	function prevSlide() {
+		currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+		updateSlideshow();
+	}
+
+	// Update slideshow display
+	function updateSlideshow() {
+		// Update slide position
+		gallerySlider.style.transform = `translateX(-${currentIndex * 100}%)`;
+		
+		// Update counter
+		currentSlideSpan.textContent = currentIndex + 1;
+		
+		// Update thumbnails
+		updateThumbnails();
+		
+		// Reset progress bar
+		if (isPlaying) {
+			animateProgressBar();
+		}
+	}
+
+	// Update active thumbnail
+	function updateThumbnails() {
+		const thumbnailElements = document.querySelectorAll('.thumbnail');
+		thumbnailElements.forEach((thumb, index) => {
+			thumb.classList.toggle('active', index === currentIndex);
+		});
+	}
+
+	// Open lightbox
+	function openLightbox(index) {
+		currentIndex = index;
+		const slide = galleryData[currentIndex];
+		
+		// Update lightbox content
+		lightboxImage.src = slide.src;
+		lightboxImage.alt = slide.title;
+		lightboxTitle.textContent = slide.title;
+		lightboxCurrent.textContent = currentIndex + 1;
+		
+		// Show lightbox
+		lightbox.classList.add('active');
+		document.body.style.overflow = 'hidden';
+		
+		// Pause slideshow when lightbox is open
+		if (isPlaying) {
+			pauseSlideshow();
+		}
+	}
+
+	// Close lightbox
+	function closeLightboxFunc() {
+		lightbox.classList.remove('active');
+		document.body.style.overflow = '';
+		
+		// Resume slideshow if it was playing
+		if (!isPlaying) {
+			startSlideshow();
+		}
+	}
+
+	// Navigate lightbox
+	function navigateLightbox(direction) {
+		currentIndex = (currentIndex + direction + totalSlides) % totalSlides;
+		
+		const slide = galleryData[currentIndex];
+		lightboxImage.src = slide.src;
+		lightboxImage.alt = slide.title;
+		lightboxTitle.textContent = slide.title;
+		lightboxCurrent.textContent = currentIndex + 1;
+		
+		// Update main slideshow
+		updateSlideshow();
+	}
+
+	// Event Listeners
+	pauseBtn.addEventListener('click', () => {
+		if (isPlaying) {
+			pauseSlideshow();
+		} else {
+			startSlideshow();
+		}
+	});
+
+	prevBtn.addEventListener('click', () => {
+		prevSlide();
+		if (isPlaying) {
+			startSlideshow();
+		}
+	});
+
+	nextBtn.addEventListener('click', () => {
+		nextSlide();
+		if (isPlaying) {
+			startSlideshow();
+		}
+	});
+
+	closeLightbox.addEventListener('click', closeLightboxFunc);
+	lightboxPrev.addEventListener('click', () => navigateLightbox(-1));
+	lightboxNext.addEventListener('click', () => navigateLightbox(1));
+
+	// Keyboard navigation
+	document.addEventListener('keydown', (e) => {
+		// Lightbox navigation
+		if (lightbox.classList.contains('active')) {
+			if (e.key === 'Escape') closeLightboxFunc();
+			if (e.key === 'ArrowLeft') navigateLightbox(-1);
+			if (e.key === 'ArrowRight') navigateLightbox(1);
+		}
+		// Slideshow navigation
+		else {
+			if (e.key === 'ArrowLeft') {
+				prevSlide();
+				if (isPlaying) startSlideshow();
+			}
+			if (e.key === 'ArrowRight') {
+				nextSlide();
+				if (isPlaying) startSlideshow();
+			}
+			if (e.key === ' ') {
+				e.preventDefault();
+				if (isPlaying) {
+					pauseSlideshow();
+				} else {
+					startSlideshow();
+				}
+			}
+		}
+	});
+
+	// Close lightbox on outside click
+	lightbox.addEventListener('click', (e) => {
+		if (e.target === lightbox) {
+			closeLightboxFunc();
+		}
+	});
+
+	// Initialize
+	initGallery();
+
+	// Pause on hover
+	gallerySlider.addEventListener('mouseenter', () => {
+		if (isPlaying) {
+			pauseSlideshow();
+		}
+	});
+
+	gallerySlider.addEventListener('mouseleave', () => {
+		if (!isPlaying) {
+			startSlideshow();
+		}
+	});
+});
+</script>

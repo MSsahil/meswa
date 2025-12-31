@@ -1,0 +1,128 @@
+<!-- SIMPLE LOADING SCREEN -->
+<div class="simple-loading-screen" id="simpleLoadingScreen">
+  <div class="simple-loader">
+
+    <!-- LOGO -->
+    <img
+      src="/MESWALOGO.png"
+      alt="MESWA Educational Foundation"
+      class="loader-logo"
+    />
+
+    <!-- PROGRESS -->
+    <div class="simple-progress">
+      <div class="simple-progress-text">Loading...</div>
+      <div class="simple-progress-bar">
+        <div class="simple-progress-fill"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<style>
+/* FULL SCREEN */
+.simple-loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #000; /* BLACK BACKGROUND */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+}
+
+.simple-loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* CONTAINER */
+.simple-loader {
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+}
+
+/* LOGO */
+.loader-logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 2rem;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+/* PROGRESS TEXT */
+.simple-progress-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+/* PROGRESS BAR */
+.simple-progress-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.simple-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #5cff9f;
+  transition: width 0.2s ease;
+}
+
+/* LOGO PULSE */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .loader-logo {
+    width: 100px;
+  }
+}
+</style>
+
+<script>
+window.addEventListener("load", () => {
+  const loadingScreen = document.getElementById("simpleLoadingScreen");
+  const progressFill = document.querySelector(".simple-progress-fill");
+  const progressText = document.querySelector(".simple-progress-text");
+
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress += 5; // FAST LOADING
+    progressFill.style.width = progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(interval);
+      progressText.textContent = "Ready";
+
+      setTimeout(() => {
+        loadingScreen.classList.add("hidden");
+        setTimeout(() => {
+          loadingScreen.remove();
+        }, 400);
+      }, 200);
+    }
+  }, 25); // FAST INTERVAL
+});
+</script>

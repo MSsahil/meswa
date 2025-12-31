@@ -1,0 +1,1582 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Management Team - MESWA Educational Foundation" description="Meet the visionary leadership and dedicated management team guiding MESWA Educational Foundation towards excellence in education">
+	<Header />
+	
+	<main>
+		<!-- Hero Section -->
+		<section class="page-hero">
+			<div class="hero-background">
+				<div class="hero-image-overlay"></div>
+				<div class="hero-image-container">
+					<img 
+						src="admission-hero.png" 
+						alt="MESWA Management Team" 
+						loading="eager"
+					/>
+				</div>
+				<div class="hero-pattern"></div>
+			</div>
+			<div class="container">
+				<div class="hero-content">
+					<div class="hero-badge animate-pop">
+						<i class="fas fa-user-tie"></i>
+						<span>Leadership Team</span>
+					</div>
+					<h1 class="hero-title">
+						<span class="title-line" style="color: white;">Our Visionary</span>
+						<span class="title-line highlight-text">Management Team</span>
+					</h1>
+					<p class="hero-subtitle" style="color: rgba(255, 255, 255, 0.9);">
+						Dedicated leaders guiding MESWA Educational Foundation with vision, integrity, and commitment to educational excellence.
+					</p>
+				</div>
+			</div>
+			
+			<div class="hero-scroll">
+				<i class="fas fa-chevron-down"></i>
+			</div>
+		</section>
+
+		<!-- WhatsApp Float Button with Options -->
+<div class="whatsapp-container">
+    <!-- Main Button -->
+    <button class="whatsapp-main-btn" id="whatsappMainBtn">
+        <i class="fab fa-whatsapp"></i>
+    </button>
+    
+    <!-- Options Menu -->
+    <div class="whatsapp-options" id="whatsappOptions">
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20need%20admission%20information" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="Admission Inquiry">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Admissions</span>
+        </a>
+        
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20have%20a%20general%20query" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="General Query">
+            <i class="fas fa-info-circle"></i>
+            <span>General</span>
+        </a>
+        
+        <a href="https://wa.me/918018177500?text=Hello%20MESWA,%20I%20want%20to%20schedule%20a%20campus%20visit" 
+           target="_blank" 
+           class="whatsapp-option" 
+           title="Campus Visit">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Visit</span>
+        </a>
+    </div>
+</div>
+
+<style>
+/* WhatsApp Container */
+.whatsapp-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* Main Button */
+.whatsapp-main-btn {
+    width: 60px;
+    height: 60px;
+    background-color: #25D366;
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+.whatsapp-main-btn:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-main-btn.active {
+    background-color: #075E54;
+    transform: rotate(45deg);
+}
+
+/* Options Menu */
+.whatsapp-options {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-options.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+}
+
+.whatsapp-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(10px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-options.active .whatsapp-option {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.whatsapp-option:nth-child(1) { transition-delay: 0.1s; }
+.whatsapp-option:nth-child(2) { transition-delay: 0.2s; }
+.whatsapp-option:nth-child(3) { transition-delay: 0.3s; }
+
+.whatsapp-option:hover {
+    background: #f0f0f0;
+    transform: translateX(-5px);
+}
+
+.whatsapp-option i {
+    font-size: 18px;
+    color: #25D366;
+}
+
+.whatsapp-option span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+}
+
+.whatsapp-option::before {
+    content: attr(title);
+    position: absolute;
+    right: 100%;
+    margin-right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-option:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* WhatsApp Pulse Animation */
+@keyframes whatsappPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
+}
+
+.whatsapp-main-btn {
+    animation: whatsappPulse 2s infinite;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .whatsapp-container {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .whatsapp-main-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+    }
+    
+    .whatsapp-options {
+        bottom: 65px;
+    }
+    
+    .whatsapp-option {
+        padding: 10px 16px;
+    }
+    
+    .whatsapp-option span {
+        font-size: 13px;
+    }
+}
+
+/* Close button for options */
+.close-options {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 25px;
+    height: 25px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const whatsappMainBtn = document.getElementById('whatsappMainBtn');
+    const whatsappOptions = document.getElementById('whatsappOptions');
+    
+    // Toggle options menu
+    whatsappMainBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        this.classList.toggle('active');
+        whatsappOptions.classList.toggle('active');
+    });
+    
+    // Close options when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.whatsapp-container')) {
+            whatsappMainBtn.classList.remove('active');
+            whatsappOptions.classList.remove('active');
+        }
+    });
+    
+    // Auto-close options after selection (mobile)
+    whatsappOptions.addEventListener('click', function() {
+        whatsappMainBtn.classList.remove('active');
+        this.classList.remove('active');
+    });
+    
+    // Stop animation after first click
+    whatsappMainBtn.addEventListener('click', function() {
+        this.style.animation = 'none';
+    });
+});
+</script>
+
+		<!-- Management Team Section -->
+		<section class="team-section section-padding">
+			<div class="container">
+				<div class="section-header animate-fade-in">
+					<div class="section-badge">
+						<i class="fas fa-crown"></i>
+						<span>Leadership & Management</span>
+					</div>
+					<h2 class="section-title">Meet Our Leaders</h2>
+					<p class="section-subtitle">Visionary professionals dedicated to shaping the future of education at MESWA</p>
+				</div>
+
+				<div class="team-grid">
+					<!-- Chairman Card -->
+					<div class="team-card animate-scale-in">
+						<div class="team-card-inner">
+							<div class="team-image">
+								<img 
+									src="img2.jpg" 
+									alt="Chairman Abdul Rahman" 
+									loading="lazy"
+								/>
+								<div class="team-experience">
+									<i class="fas fa-award"></i>
+									<span>25+ Years Experience</span>
+								</div>
+							</div>
+							
+							<div class="team-info">
+								<h3>Mr. Abdul Rahman</h3>
+								<div class="team-position">Chairman & Founder</div>
+								<p class="team-description">Visionary leader with 25+ years of experience in educational administration and community development.</p>
+								
+								<div class="team-skills">
+									<span class="skill-tag">Leadership</span>
+									<span class="skill-tag">Strategy</span>
+									<span class="skill-tag">Community</span>
+								</div>
+								
+								<div class="team-contact">
+									<div class="contact-item">
+										<i class="fas fa-envelope"></i>
+										<span>chairman@meswa.edu</span>
+									</div>
+									<div class="contact-item">
+										<i class="fas fa-phone"></i>
+										<span>+91 98765 43210</span>
+									</div>
+								</div>
+							</div>
+							
+							<div class="team-social">
+								<a href="mailto:chairman@meswa.edu" class="social-icon" title="Email">
+									<i class="fas fa-envelope"></i>
+								</a>
+								<a href="tel:+919876543210" class="social-icon" title="Call">
+									<i class="fas fa-phone"></i>
+								</a>
+								<a href="#" class="social-icon" title="LinkedIn">
+									<i class="fab fa-linkedin"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Managing Director Card -->
+					<div class="team-card animate-scale-in">
+						<div class="team-card-inner">
+							<div class="team-image">
+								<img 
+									src="img2.jpg" 
+									alt="Managing Director Fatima Khan" 
+									loading="lazy"
+								/>
+								<div class="team-experience">
+									<i class="fas fa-chart-line"></i>
+									<span>Growth Expert</span>
+								</div>
+							</div>
+							
+							<div class="team-info">
+								<h3>Mrs. Fatima Khan</h3>
+								<div class="team-position">Managing Director</div>
+								<p class="team-description">Strategic planner with expertise in institutional growth, financial management, and educational innovation.</p>
+								
+								<div class="team-skills">
+									<span class="skill-tag">Management</span>
+									<span class="skill-tag">Finance</span>
+									<span class="skill-tag">Planning</span>
+								</div>
+								
+								<div class="team-contact">
+									<div class="contact-item">
+										<i class="fas fa-envelope"></i>
+										<span>director@meswa.edu</span>
+									</div>
+									<div class="contact-item">
+										<i class="fas fa-phone"></i>
+										<span>+91 98765 43211</span>
+									</div>
+								</div>
+							</div>
+							
+							<div class="team-social">
+								<a href="mailto:director@meswa.edu" class="social-icon" title="Email">
+									<i class="fas fa-envelope"></i>
+								</a>
+								<a href="tel:+919876543211" class="social-icon" title="Call">
+									<i class="fas fa-phone"></i>
+								</a>
+								<a href="#" class="social-icon" title="LinkedIn">
+									<i class="fab fa-linkedin"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Principal Card -->
+					<div class="team-card animate-scale-in">
+						<div class="team-card-inner">
+							<div class="team-image">
+								<img 
+									src="img2.jpg" 
+									alt="Principal Dr. Imran Ali" 
+									loading="lazy"
+								/>
+								<div class="team-experience">
+									<i class="fas fa-graduation-cap"></i>
+									<span>PhD Education</span>
+								</div>
+							</div>
+							
+							<div class="team-info">
+								<h3>Dr. Imran Ali</h3>
+								<div class="team-position">Principal & Academic Head</div>
+								<p class="team-description">Academic visionary with 20+ years experience in curriculum development and educational leadership.</p>
+								
+								<div class="team-skills">
+									<span class="skill-tag">Academics</span>
+									<span class="skill-tag">Curriculum</span>
+									<span class="skill-tag">Research</span>
+								</div>
+								
+								<div class="team-contact">
+									<div class="contact-item">
+										<i class="fas fa-envelope"></i>
+										<span>principal@meswa.edu</span>
+									</div>
+									<div class="contact-item">
+										<i class="fas fa-phone"></i>
+										<span>+91 98765 43212</span>
+									</div>
+								</div>
+							</div>
+							
+							<div class="team-social">
+								<a href="mailto:principal@meswa.edu" class="social-icon" title="Email">
+									<i class="fas fa-envelope"></i>
+								</a>
+								<a href="tel:+919876543212" class="social-icon" title="Call">
+									<i class="fas fa-phone"></i>
+								</a>
+								<a href="#" class="social-icon" title="LinkedIn">
+									<i class="fab fa-linkedin"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+
+					<!-- Administrator Card -->
+					<div class="team-card animate-scale-in">
+						<div class="team-card-inner">
+							<div class="team-image">
+								<img 
+									src="img2.jpg" 
+									alt="Administrator Ayesha Noor" 
+									loading="lazy"
+								/>
+								<div class="team-experience">
+									<i class="fas fa-cogs"></i>
+									<span>Operations Expert</span>
+								</div>
+							</div>
+							
+							<div class="team-info">
+								<h3>Ms. Ayesha Noor</h3>
+								<div class="team-position">School Administrator</div>
+								<p class="team-description">Operations specialist ensuring smooth day-to-day functioning and efficient resource management.</p>
+								
+								<div class="team-skills">
+									<span class="skill-tag">Operations</span>
+									<span class="skill-tag">Admin</span>
+									<span class="skill-tag">Coordination</span>
+								</div>
+								
+								<div class="team-contact">
+									<div class="contact-item">
+										<i class="fas fa-envelope"></i>
+										<span>admin@meswa.edu</span>
+									</div>
+									<div class="contact-item">
+										<i class="fas fa-phone"></i>
+										<span>+91 98765 43213</span>
+									</div>
+								</div>
+							</div>
+							
+							<div class="team-social">
+								<a href="mailto:admin@meswa.edu" class="social-icon" title="Email">
+									<i class="fas fa-envelope"></i>
+								</a>
+								<a href="tel:+919876543213" class="social-icon" title="Call">
+									<i class="fas fa-phone"></i>
+								</a>
+								<a href="#" class="social-icon" title="LinkedIn">
+									<i class="fab fa-linkedin"></i>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Core Values -->
+		<section class="core-values section-padding" style="background: #f8f9fa;">
+			<div class="container">
+				<div class="section-header animate-fade-in">
+					<div class="section-badge">
+						<i class="fas fa-gem"></i>
+						<span>Leadership Philosophy</span>
+					</div>
+					<h2 class="section-title">Our Leadership Principles</h2>
+					<p class="section-subtitle">The guiding principles that shape our management approach and decision-making</p>
+				</div>
+
+				<div class="values-grid">
+					<div class="value-card animate-scale-in">
+						<div class="value-icon">
+							<i class="fas fa-handshake"></i>
+						</div>
+						<h3>Collaborative Leadership</h3>
+						<p>We believe in teamwork and collective decision-making, involving all stakeholders in our educational journey.</p>
+					</div>
+					
+					<div class="value-card animate-scale-in">
+						<div class="value-icon">
+							<i class="fas fa-lightbulb"></i>
+						</div>
+						<h3>Innovative Thinking</h3>
+						<p>Embracing modern educational approaches while preserving traditional values and Islamic ethics.</p>
+					</div>
+					
+					<div class="value-card animate-scale-in">
+						<div class="value-icon">
+							<i class="fas fa-heart"></i>
+						</div>
+						<h3>Student-Centric Focus</h3>
+						<p>Every decision is made with our students' holistic development and future success in mind.</p>
+					</div>
+					
+					<div class="value-card animate-scale-in">
+						<div class="value-icon">
+							<i class="fas fa-shield-alt"></i>
+						</div>
+						<h3>Transparency & Integrity</h3>
+						<p>Maintaining the highest standards of transparency, accountability, and ethical conduct in all operations.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+/* CSS Variables for Yellow, Green, Blue Theme */
+:root {
+	--primary: #223030; /* Dark Green */
+	--primary-dark: #1a2525;
+	--primary-light: #2a3a3a;
+	--secondary: #FFD700; /* Yellow */
+	--secondary-dark: #e6c200;
+	--accent: #2e3192; /* Blue */
+	--accent-light: #3a3da8;
+	--light-bg: #f8f9fa;
+	--gradient-primary: linear-gradient(135deg, #223030 0%, #2a3a3a 100%);
+	--gradient-accent: linear-gradient(135deg, #FFD700 0%, #ffed4e 100%);
+	--gradient-hero: linear-gradient(135deg, rgba(34, 48, 48, 0.9) 0%, rgba(42, 58, 58, 0.9) 100%);
+	--text-primary: #333333;
+	--text-secondary: #666666;
+}
+
+/* Base Styles */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+	line-height: 1.6;
+	color: var(--text-primary);
+	overflow-x: hidden;
+	background-color: #ffffff;
+}
+
+.container {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 2rem;
+}
+
+.section-padding {
+	padding: 6rem 0;
+}
+
+/* Page Hero */
+.page-hero {
+	position: relative;
+	min-height: 70vh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
+
+.hero-background {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: -1;
+}
+
+.hero-image-container {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	overflow: hidden;
+}
+
+.hero-image-container img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.hero-image-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: var(--gradient-hero);
+	z-index: 1;
+}
+
+.hero-pattern {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image: 
+		radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+		radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+	z-index: 2;
+}
+
+.hero-content {
+	text-align: center;
+	color: white;
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 4rem 0;
+	position: relative;
+	z-index: 3;
+}
+
+.hero-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	background: rgba(255, 255, 255, 0.15);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	padding: 0.75rem 1.5rem;
+	border-radius: 50px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	margin-bottom: 2rem;
+	animation: pop 0.6s ease-out;
+}
+
+.hero-title {
+	font-size: clamp(2.5rem, 5vw, 4rem);
+	font-weight: 700;
+	line-height: 1.15;
+	margin-bottom: 1.5rem;
+}
+
+.title-line {
+	display: block;
+	color: white;
+}
+
+.highlight-text {
+	color: var(--secondary);
+	position: relative;
+	display: inline-block;
+}
+
+.highlight-text::after {
+	content: '';
+	position: absolute;
+	bottom: 3px;
+	left: 0;
+	width: 100%;
+	height: 6px;
+	background: var(--secondary);
+	opacity: 0.3;
+	z-index: -1;
+}
+
+.hero-subtitle {
+	font-size: 1.2rem;
+	line-height: 1.6;
+	opacity: 0.9;
+	max-width: 700px;
+	margin: 0 auto 3rem;
+	color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-scroll {
+	position: absolute;
+	bottom: 2rem;
+	left: 50%;
+	transform: translateX(-50%);
+	color: white;
+	font-size: 1.25rem;
+	animation: bounce 2s infinite;
+	z-index: 3;
+	background: rgba(255, 255, 255, 0.1);
+	backdrop-filter: blur(5px);
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes bounce {
+	0%, 100% { 
+		transform: translateX(-50%) translateY(0); 
+	}
+	50% { 
+		transform: translateX(-50%) translateY(-10px); 
+	}
+}
+
+/* Section Header */
+.section-header {
+	text-align: center;
+	margin-bottom: 4rem;
+}
+
+.section-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: var(--gradient-accent);
+	color: var(--primary-dark);
+	padding: 0.5rem 1.5rem;
+	border-radius: 50px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	margin-bottom: 1rem;
+}
+
+.section-title {
+	font-size: clamp(2rem, 4vw, 3rem);
+	font-weight: 700;
+	color: var(--accent);
+	margin-bottom: 1rem;
+}
+
+.section-subtitle {
+	font-size: 1.1rem;
+	color: var(--text-secondary);
+	max-width: 600px;
+	margin: 0 auto;
+}
+
+/* Team Grid */
+.team-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+	gap: 2rem;
+}
+
+.team-card {
+	position: relative;
+	height: 100%;
+}
+
+.team-card-inner {
+	background: white;
+	border-radius: 20px;
+	overflow: hidden;
+	box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+	border: 1px solid rgba(34, 48, 48, 0.1);
+	transition: all 0.3s ease;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.team-card-inner:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 20px 50px rgba(255, 215, 0, 0.15);
+	border-color: var(--secondary);
+}
+
+.team-image {
+	position: relative;
+	height: 300px;
+	overflow: hidden;
+}
+
+.team-image img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.5s ease;
+}
+
+.team-card-inner:hover .team-image img {
+	transform: scale(1.05);
+}
+
+.team-experience {
+	position: absolute;
+	bottom: 1rem;
+	left: 1rem;
+	background: rgba(255, 215, 0, 0.9);
+	color: var(--primary-dark);
+	padding: 0.5rem 1rem;
+	border-radius: 20px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	backdrop-filter: blur(5px);
+}
+
+.team-info {
+	padding: 2rem;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.team-info h3 {
+	font-size: 1.5rem;
+	color: var(--accent);
+	margin-bottom: 0.25rem;
+}
+
+.team-position {
+	color: var(--secondary);
+	font-weight: 600;
+	margin-bottom: 1rem;
+	font-size: 1rem;
+}
+
+.team-description {
+	color: var(--text-secondary);
+	line-height: 1.6;
+	margin-bottom: 1.5rem;
+	flex: 1;
+	font-size: 0.95rem;
+}
+
+.team-skills {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	margin-bottom: 1.5rem;
+}
+
+.skill-tag {
+	background: rgba(255, 215, 0, 0.1);
+	color: var(--primary);
+	padding: 0.4rem 0.8rem;
+	border-radius: 15px;
+	font-size: 0.8rem;
+	font-weight: 500;
+	border: 1px solid rgba(255, 215, 0, 0.3);
+	transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+	background: var(--secondary);
+	color: var(--primary-dark);
+	transform: translateY(-2px);
+}
+
+.team-contact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-top: auto;
+	padding-top: 1rem;
+	border-top: 1px solid #eee;
+}
+
+.contact-item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: #666;
+	font-size: 0.9rem;
+}
+
+.contact-item i {
+	color: var(--secondary);
+	width: 16px;
+}
+
+.team-social {
+	background: var(--gradient-primary);
+	padding: 1.5rem;
+	display: flex;
+	justify-content: center;
+	gap: 1rem;
+}
+
+.social-icon {
+	width: 45px;
+	height: 45px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: white;
+	font-size: 1.2rem;
+	transition: all 0.3s ease;
+	text-decoration: none;
+}
+
+.social-icon:hover {
+	background: var(--gradient-accent);
+	color: var(--primary-dark);
+	transform: translateY(-5px);
+}
+
+/* Core Values */
+.values-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	gap: 2rem;
+}
+
+.value-card {
+	background: white;
+	border-radius: 20px;
+	padding: 2rem;
+	text-align: center;
+	box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+	border: 1px solid rgba(34, 48, 48, 0.1);
+	transition: all 0.3s ease;
+	border-top: 4px solid var(--secondary);
+}
+
+.value-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 20px 50px rgba(255, 215, 0, 0.15);
+}
+
+.value-icon {
+	font-size: 2.5rem;
+	margin-bottom: 1.5rem;
+	color: #000000;
+}
+
+.value-card h3 {
+	font-size: 1.3rem;
+	color: var(--accent);
+	margin-bottom: 1rem;
+}
+
+.value-card p {
+	color: var(--text-secondary);
+	line-height: 1.6;
+}
+
+/* Team CTA */
+.team-cta {
+	background: var(--gradient-primary);
+	padding: 6rem 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.team-cta::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-image: 
+		radial-gradient(circle at 20% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+		radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+}
+
+.cta-card {
+	background: white;
+	border-radius: 24px;
+	overflow: hidden;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+	max-width: 1000px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 1;
+}
+
+.cta-content {
+	padding: 3rem;
+}
+
+.cta-text h2 {
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	color: var(--accent);
+	margin-bottom: 1.5rem;
+	line-height: 1.2;
+}
+
+.cta-text p {
+	font-size: 1.1rem;
+	color: var(--text-secondary);
+	margin-bottom: 2rem;
+	line-height: 1.6;
+}
+
+.cta-features {
+	margin-bottom: 2.5rem;
+}
+
+.cta-features .feature {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-bottom: 1rem;
+	color: var(--accent);
+	font-weight: 500;
+}
+
+.cta-features .feature i {
+	color: var(--secondary);
+}
+
+.cta-actions {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1rem 2rem;
+	border-radius: 50px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: all 0.3s ease;
+	border: 2px solid transparent;
+	font-size: 1rem;
+	cursor: pointer;
+}
+
+.btn-primary {
+	background: var(--gradient-accent);
+	color: var(--primary-dark);
+}
+
+.btn-primary:hover {
+	transform: translateY(-3px);
+	box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
+}
+
+.btn-outline {
+	background: transparent;
+	color: white;
+	border-color: var(--secondary);
+}
+
+.btn-outline:hover {
+	background: var(--secondary);
+	color: var(--primary);
+}
+
+.btn-lg {
+	padding: 1.25rem 2.5rem;
+	font-size: 1.1rem;
+}
+
+/* Icon Color Fixes */
+/* All icons black by default */
+.fas, .fab {
+    color: #000000 !important;
+}
+
+/* Yellow icons for specific elements */
+.fa-user-tie,
+.fa-chevron-down,
+.fa-crown,
+.fa-gem,
+.fa-handshake,
+.fa-lightbulb,
+.fa-heart,
+.fa-shield-alt,
+.fa-check-circle,
+.fa-award,
+.fa-chart-line,
+.fa-graduation-cap,
+.fa-cogs,
+.fa-envelope,
+.fa-phone,
+.fa-users {
+    color: var(--secondary) !important;
+}
+
+/* Blue icons for specific elements */
+.fa-linkedin,
+.fa-twitter,
+.fa-instagram,
+.fa-book,
+.fa-whatsapp {
+    color: var(--accent) !important;
+}
+
+/* Animations */
+@keyframes pop {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes countUp {
+    from { 
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-pop {
+    animation: pop 0.6s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+    animation-fill-mode: both;
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+    animation-fill-mode: both;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.6s ease-out;
+    animation-fill-mode: both;
+}
+
+/* RESPONSIVE DESIGN */
+/* Large screens (≥1200px) */
+@media (min-width: 1200px) {
+    .container {
+        padding: 0 4rem;
+    }
+    
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets (768px - 1199px) */
+@media (max-width: 1199px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Tablets (768px - 991px) */
+@media (max-width: 991px) {
+    .section-padding {
+        padding: 4rem 0;
+    }
+    
+    .hero-content {
+        padding: 3rem 0;
+    }
+    
+    .hero-title {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.1rem;
+        padding: 0 1rem;
+    }
+    
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .cta-content {
+        padding: 2rem;
+    }
+}
+
+/* Mobile (576px - 767px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+    
+    .hero-title {
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .hero-scroll {
+        width: 45px;
+        height: 45px;
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+    }
+    
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .team-card-inner,
+    .value-card,
+    .cta-content {
+        padding: 1.5rem;
+    }
+    
+    .team-image {
+        height: 250px;
+    }
+    
+    .cta-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Small Mobile (≤575px) */
+@media (max-width: 575px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .page-hero {
+        min-height: 60vh;
+    }
+    
+    .hero-content {
+        padding: 2rem 0;
+    }
+    
+    .hero-title {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        margin-bottom: 1rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 2rem;
+        padding: 0;
+    }
+    
+    .hero-badge {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+    
+    .section-badge {
+        font-size: 0.75rem;
+        padding: 0.4rem 1rem;
+    }
+    
+    .section-subtitle {
+        font-size: 0.95rem;
+        padding: 0 1rem;
+    }
+    
+    .team-image {
+        height: 200px;
+    }
+    
+    .team-experience {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.8rem;
+    }
+    
+    .team-info h3 {
+        font-size: 1.25rem;
+    }
+    
+    .team-position {
+        font-size: 0.9rem;
+    }
+    
+    .team-description {
+        font-size: 0.9rem;
+    }
+    
+    .skill-tag {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.75rem;
+    }
+    
+    .contact-item {
+        font-size: 0.85rem;
+    }
+    
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .value-icon {
+        font-size: 2rem;
+    }
+    
+    .value-card h3 {
+        font-size: 1.25rem;
+    }
+    
+    .cta-text h2 {
+        font-size: 1.5rem;
+    }
+    
+    .cta-text p {
+        font-size: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+}
+
+/* Extra Small Mobile (≤375px) */
+@media (max-width: 375px) {
+    .hero-title {
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+    
+    .team-image {
+        height: 180px;
+    }
+    
+    .team-experience {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+    }
+    
+    .btn-primary {
+        padding: 0.875rem 1.75rem;
+        font-size: 0.95rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Team Card Hover Effects
+    const teamCards = document.querySelectorAll('.team-card-inner');
+    
+    teamCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Value Card Hover Effects
+    const valueCards = document.querySelectorAll('.value-card');
+    
+    valueCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Skill Tag Hover Effects
+    const skillTags = document.querySelectorAll('.skill-tag');
+    
+    skillTags.forEach(tag => {
+        tag.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px)';
+        });
+        
+        tag.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Social Icon Hover Effects
+    const socialIcons = document.querySelectorAll('.social-icon');
+    
+    socialIcons.forEach(icon => {
+        icon.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        icon.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0)';
+        });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Animation on scroll
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animationPlayState = 'running';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all animated elements
+    document.querySelectorAll('[class*="animate-"]').forEach(el => {
+        el.style.animationPlayState = 'paused';
+        observer.observe(el);
+    });
+});
+</script>
+<!-- Custom Cursor -->
+<div class="custom-cursor"></div>
+
+<style>
+.custom-cursor {
+	position: fixed;
+	width: 20px;
+	height: 20px;
+	border: 2px solid #FFD700;
+	border-radius: 50%;
+	pointer-events: none;
+	z-index: 9999;
+	transform: translate(-50%, -50%);
+	transition: width 0.2s, height 0.2s, border-color 0.2s;
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.custom-cursor {
+		display: block;
+	}
+}
+
+.custom-cursor.hover {
+	width: 40px;
+	height: 40px;
+	border-color: #2e3192;
+	background: rgba(255, 215, 0, 0.1);
+}
+
+.custom-cursor.click {
+	width: 25px;
+	height: 25px;
+	background-color: rgba(255, 215, 0, 0.3);
+}
+</style>
+
+<script>
+// Custom cursor for desktop
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+	const cursor = document.querySelector('.custom-cursor');
+	
+	document.addEventListener('mousemove', (e) => {
+		cursor.style.left = e.clientX + 'px';
+		cursor.style.top = e.clientY + 'px';
+	});
+	
+	// Hover effects
+	document.querySelectorAll('a, button, .gallery-card, .filter-btn, .rotation-btn, .nav-btn, .expand-btn').forEach(el => {
+		el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+		el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+	});
+	
+	// Click effect
+	document.addEventListener('mousedown', () => cursor.classList.add('click'));
+	document.addEventListener('mouseup', () => cursor.classList.remove('click'));
+	
+	// Hide when leaving window
+	document.addEventListener('mouseleave', () => cursor.style.opacity = '0');
+	document.addEventListener('mouseenter', () => cursor.style.opacity = '1');
+}
+</script>
